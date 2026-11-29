@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<experiments>
+  <experiment name="t09-unit" repetitions="1" sequentialRunOrder="true" version="NetLogo 7.0.4" runMetricsEveryStep="false">
+    <setup>let t09-case-id sim-seed
+;; TC01_missing
+if t09-case-id = 1 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set recommendation-reason "OLD" set trade-off-warning "OLD" set decision-summary-data [] generate-recommendation
+if not (member? "Chưa có dữ liệu" recommendation-reason) [ error "FAIL TC01_missing assertion 1" ]
+if not (not member? "OLD" trade-off-warning) [ error "FAIL TC01_missing assertion 2" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC01_missing final note" ]
+set model-status "T09-PASS-01"
+]
+;; TC02_invalid_schema
+if t09-case-id = 2 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data 0 generate-recommendation
+if not (member? "Chưa có dữ liệu" recommendation-reason) [ error "FAIL TC02_invalid_schema assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC02_invalid_schema final note" ]
+set model-status "T09-PASS-02"
+]
+;; TC03_quantified_reasons
+if t09-case-id = 3 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) generate-recommendation
+if not (member? "Multi-criteria" recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 1" ]
+if not (member? "0.825" recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 2" ]
+if not (member? "On-time" recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 3" ]
+if not (member? "Resilience" recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 4" ]
+if not (member? (item 7 decision-summary-data) recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 5" ]
+if not (member? "Balanced" recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 6" ]
+if not (member? "Normal" recommendation-reason) [ error "FAIL TC03_quantified_reasons assertion 7" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC03_quantified_reasons final note" ]
+set model-status "T09-PASS-03"
+]
+;; TC04_trade_units_all
+if t09-case-id = 4 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) generate-recommendation
+if not (member? "5 tick/đơn" trade-off-warning) [ error "FAIL TC04_trade_units_all assertion 1" ]
+if not (member? "5 đơn vị pin/đơn" trade-off-warning) [ error "FAIL TC04_trade_units_all assertion 2" ]
+if not (member? "0.25 điểm chỉ số" trade-off-warning) [ error "FAIL TC04_trade_units_all assertion 3" ]
+if not (member? "Least workload" trade-off-warning) [ error "FAIL TC04_trade_units_all assertion 4" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC04_trade_units_all final note" ]
+set model-status "T09-PASS-04"
+]
+;; TC05_percentage_points
+if t09-case-id = 5 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 8 decision-summary-data (list (list "On-time" "Nearest" 1.79)) generate-recommendation
+if not (member? "thấp hơn 1.79 điểm phần trăm" trade-off-warning) [ error "FAIL TC05_percentage_points assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC05_percentage_points final note" ]
+set model-status "T09-PASS-05"
+]
+;; TC06_near_tie
+if t09-case-id = 6 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 4 decision-summary-data 0.049 generate-recommendation
+if not (member? "Cảnh báo sát điểm" trade-off-warning) [ error "FAIL TC06_near_tie assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC06_near_tie final note" ]
+set model-status "T09-PASS-06"
+]
+;; TC07_threshold
+if t09-case-id = 7 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 4 decision-summary-data 0.05 generate-recommendation
+if not (not member? "Cảnh báo sát điểm" trade-off-warning) [ error "FAIL TC07_threshold assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC07_threshold final note" ]
+set model-status "T09-PASS-07"
+]
+;; TC08_equal_scores
+if t09-case-id = 8 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 4 decision-summary-data 0 generate-recommendation
+if not (member? "đồng điểm" trade-off-warning) [ error "FAIL TC08_equal_scores assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC08_equal_scores final note" ]
+set model-status "T09-PASS-08"
+]
+;; TC09_no_measured_loss_Nearest
+if t09-case-id = 9 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 0 decision-summary-data "Nearest" set decision-summary-data replace-item 2 decision-summary-data "Least workload" set decision-summary-data replace-item 8 decision-summary-data [] generate-recommendation
+if not (member? "Đánh đổi vận hành định tính" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Nearest assertion 1" ]
+if not (member? "Chưa ghi nhận KPI nào kém hơn" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Nearest assertion 2" ]
+if not (not member? "Đánh đổi đo được" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Nearest assertion 3" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC09_no_measured_loss_Nearest final note" ]
+set model-status "T09-PASS-09"
+]
+;; TC09_no_measured_loss_Least_workload
+if t09-case-id = 10 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 0 decision-summary-data "Least workload" set decision-summary-data replace-item 2 decision-summary-data "Nearest" set decision-summary-data replace-item 8 decision-summary-data [] generate-recommendation
+if not (member? "Đánh đổi vận hành định tính" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Least_workload assertion 1" ]
+if not (member? "Chưa ghi nhận KPI nào kém hơn" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Least_workload assertion 2" ]
+if not (not member? "Đánh đổi đo được" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Least_workload assertion 3" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC09_no_measured_loss_Least_workload final note" ]
+set model-status "T09-PASS-10"
+]
+;; TC09_no_measured_loss_Multi-criteria
+if t09-case-id = 11 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 0 decision-summary-data "Multi-criteria" set decision-summary-data replace-item 2 decision-summary-data "Nearest" set decision-summary-data replace-item 8 decision-summary-data [] generate-recommendation
+if not (member? "Đánh đổi vận hành định tính" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Multi-criteria assertion 1" ]
+if not (member? "Chưa ghi nhận KPI nào kém hơn" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Multi-criteria assertion 2" ]
+if not (not member? "Đánh đổi đo được" trade-off-warning) [ error "FAIL TC09_no_measured_loss_Multi-criteria assertion 3" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC09_no_measured_loss_Multi-criteria final note" ]
+set model-status "T09-PASS-11"
+]
+;; TC10_single_strategy
+if t09-case-id = 12 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 2 decision-summary-data "" set decision-summary-data replace-item 8 decision-summary-data [] generate-recommendation
+if not (member? "Chỉ có dữ liệu" recommendation-reason) [ error "FAIL TC10_single_strategy assertion 1" ]
+if not (member? "Chưa đủ dữ liệu" trade-off-warning) [ error "FAIL TC10_single_strategy assertion 2" ]
+if not (not member? "Cảnh báo sát điểm" trade-off-warning) [ error "FAIL TC10_single_strategy assertion 3" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC10_single_strategy final note" ]
+set model-status "T09-PASS-12"
+]
+;; TC11_malformed_trade
+if t09-case-id = 13 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 8 decision-summary-data (list (list "Speed" "Nearest")) generate-recommendation
+if not (member? "Chưa có dữ liệu" recommendation-reason) [ error "FAIL TC11_malformed_trade assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC11_malformed_trade final note" ]
+set model-status "T09-PASS-13"
+]
+;; TC12_bad_kpi
+if t09-case-id = 14 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 5 decision-summary-data "UNKNOWN" generate-recommendation
+if not (member? "Chưa có dữ liệu" recommendation-reason) [ error "FAIL TC12_bad_kpi assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC12_bad_kpi final note" ]
+set model-status "T09-PASS-14"
+]
+;; TC13_small_delta
+if t09-case-id = 15 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) set decision-summary-data replace-item 8 decision-summary-data (list (list "Resilience" "Nearest" 0.001)) generate-recommendation
+if not (member? "0.001 điểm chỉ số" trade-off-warning) [ error "FAIL TC13_small_delta assertion 1" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC13_small_delta final note" ]
+set model-status "T09-PASS-15"
+]
+;; TC14_no_mutation_or_rng
+if t09-case-id = 16 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) let before-data (list decision-summary-data comparison-results normalized-results strategy-ranking recommended-strategy (collect-current-kpi-snapshot) (mc-dispatch-weights) (normalized-kpi-weights) ticks) random-seed 77 let expected-random random-float 1 random-seed 77 generate-recommendation let actual-random random-float 1 let after-data (list decision-summary-data comparison-results normalized-results strategy-ranking recommended-strategy (collect-current-kpi-snapshot) (mc-dispatch-weights) (normalized-kpi-weights) ticks)
+if not (before-data = after-data) [ error "FAIL TC14_no_mutation_or_rng assertion 1" ]
+if not (actual-random = expected-random) [ error "FAIL TC14_no_mutation_or_rng assertion 2" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC14_no_mutation_or_rng final note" ]
+set model-status "T09-PASS-16"
+]
+;; TC15_repeat
+if t09-case-id = 17 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set decision-summary-data (list "Multi-criteria" 0.825 "Nearest" 0.525 0.3 "On-time" "Resilience" "On-time: 95% vs 70% (+25%); Resilience: 0.95 vs 0.5 (+0.45)" (list (list "Speed" "Nearest" 5) (list "Energy" "Nearest" 5) (list "Balance" "Least workload" 0.25))) generate-recommendation let reason-first recommendation-reason let warning-first trade-off-warning generate-recommendation
+if not (recommendation-reason = reason-first) [ error "FAIL TC15_repeat assertion 1" ]
+if not (trade-off-warning = warning-first) [ error "FAIL TC15_repeat assertion 2" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC15_repeat final note" ]
+set model-status "T09-PASS-17"
+]
+;; TC16_zero_weight_tie
+if t09-case-id = 18 [
+set scenario-preset "Normal" set management-goal "Balanced" setup set management-goal "Custom" set w-speed 0 set w-ontime 0 set w-energy 0 set w-balance 0 set w-resilience 0 set comparison-results [["Nearest" 20 80 50 0.5 0.6] ["Least workload" 20 80 50 0.5 0.6] ["Multi-criteria" 20 80 50 0.5 0.6]] normalize-strategy-results calculate-strategy-scores rank-strategies generate-recommendation
+if not (member? "đồng điểm" trade-off-warning) [ error "FAIL TC16_zero_weight_tie assertion 1" ]
+if not (member? "Đánh đổi vận hành định tính" trade-off-warning) [ error "FAIL TC16_zero_weight_tie assertion 2" ]
+if not member? "người quản lý" trade-off-warning [ error "FAIL TC16_zero_weight_tie final note" ]
+set model-status "T09-PASS-18"
+]</setup>
+    <go />
+    <exitCondition>true</exitCondition>
+    <metrics>
+      <metric>model-status</metric>
+      <metric>recommendation-reason</metric>
+      <metric>trade-off-warning</metric>
+    </metrics>
+    <constants>
+      <enumeratedValueSet variable="sim-seed">
+        <value value="1" />
+        <value value="2" />
+        <value value="3" />
+        <value value="4" />
+        <value value="5" />
+        <value value="6" />
+        <value value="7" />
+        <value value="8" />
+        <value value="9" />
+        <value value="10" />
+        <value value="11" />
+        <value value="12" />
+        <value value="13" />
+        <value value="14" />
+        <value value="15" />
+        <value value="16" />
+        <value value="17" />
+        <value value="18" />
+      </enumeratedValueSet>
+    </constants>
+  </experiment>
+  <experiment name="t09-content-smoke" repetitions="1" sequentialRunOrder="true" version="NetLogo 7.0.4" runMetricsEveryStep="false">
+    <setup>set scenario-preset "Peak" set management-goal "Balanced" set sim-seed 1 run-comparison
+if length decision-summary-data != 9 [ error "FAIL content: summary shape" ]
+if not member? recommended-strategy recommendation-reason [ error "FAIL content: winner" ]
+if not member? (item 5 decision-summary-data) recommendation-reason or not member? (item 6 decision-summary-data) recommendation-reason [ error "FAIL content: two KPI names" ]
+if not member? (item 7 decision-summary-data) recommendation-reason [ error "FAIL content: quantified reasons" ]
+if not member? "Peak" recommendation-reason or not member? "Balanced" recommendation-reason [ error "FAIL content: context" ]
+if not member? "Đánh đổi" trade-off-warning or not member? "người quản lý" trade-off-warning [ error "FAIL content: warning" ]
+if (item 4 decision-summary-data) &lt; 0.05 and not member? "Cảnh báo sát điểm" trade-off-warning [ error "FAIL content: near tie" ]
+if is-comparing? or model-status != "Done" [ error "FAIL content: incomplete run" ]
+set model-status "T09-CONTENT-PASS"</setup>
+    <go />
+    <exitCondition>true</exitCondition>
+    <metrics>
+      <metric>model-status</metric>
+      <metric>recommended-strategy</metric>
+      <metric>recommendation-reason</metric>
+      <metric>trade-off-warning</metric>
+    </metrics>
+  </experiment>
+</experiments>
