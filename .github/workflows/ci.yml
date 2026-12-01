@@ -40,6 +40,22 @@ jobs:
       - name: Verify experiment result
         run: test -s experiments/results/smoke-test.csv
 
+      - name: Set up Python for T09 tests
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run T09 assertions and decision-engine smoke
+        run: python scripts/run-t09-tests.py
+
+      - name: Upload T09 test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t09-test-results
+          path: experiments/results/t09/
+          if-no-files-found: warn
+
       - name: Upload smoke-test result
         uses: actions/upload-artifact@v4
         with:
