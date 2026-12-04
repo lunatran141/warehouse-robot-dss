@@ -1,9 +1,7 @@
-;; ============================================================
 ;; MODULE: CORE
 ;; Vai trò: Điều khiển quá trình khởi tạo và vòng lặp mô phỏng.
 ;; Các procedure trong file này được gọi từ Interface và
 ;; BehaviorSpace.
-;; ============================================================
 
 
 ;; Khởi tạo lại toàn bộ mô hình từ trạng thái ban đầu.
@@ -145,4 +143,39 @@ to run-single-strategy-to-end [strat seed-val]
 
   ;; Đánh dấu lượt mô phỏng đã hoàn thành.
   set model-status "Done"
+end
+
+;; In chuỗi dài ra Output widget và tự ngắt tại khoảng trắng.
+to output-wrapped [message line-width]
+  let remaining message
+
+  while [length remaining > line-width] [
+    let cut line-width
+    let found-space? false
+
+    while [cut > 0 and not found-space?] [
+      ifelse item cut remaining = " " [
+        set found-space? true
+      ] [
+        set cut cut - 1
+      ]
+    ]
+
+    if cut = 0 [
+      set cut line-width
+    ]
+
+    output-print substring remaining 0 cut
+
+    let next-position cut
+    if item next-position remaining = " " [
+      set next-position next-position + 1
+    ]
+
+    set remaining substring remaining next-position length remaining
+  ]
+
+  if not empty? remaining [
+    output-print remaining
+  ]
 end
