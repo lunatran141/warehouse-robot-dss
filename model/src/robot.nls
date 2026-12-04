@@ -32,8 +32,9 @@ to setup-robots
 
     move-to one-of spawn-patches
 
-    set shape "circle"
-    set size 1
+    ;; Hình tròn hai lớp tạo cảm giác robot AGV có viền và thân máy.
+    set shape "circle 2"
+    set size 1.35
 
     update-robot-visuals
   ]

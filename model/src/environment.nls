@@ -66,7 +66,56 @@ to setup-environment
     set patch-type "waiting-zone"
     set pcolor violet
   ]
+
+  style-warehouse-3d
 end
+
+;; Tạo hiệu ứng chiều sâu bằng màu nền, mặt kệ và bóng đổ.
+;; Thủ tục này chỉ thay đổi pcolor, không thay đổi patch-type.
+to style-warehouse-3d
+  ;; Nền kho sáng và lạnh hơn.
+  ask patches with [patch-type = "aisle"] [
+    set pcolor [205 210 218]
+  ]
+
+  ;; Bóng của kệ lệch xuống dưới và sang phải.
+  ask patches with [
+    patch-type = "aisle" and
+    member? (pxcor - 1) [-10 -6 -2 2 6 10] and
+    abs (pycor + 1) <= 10
+  ] [
+    set pcolor [160 165 174]
+  ]
+
+  ;; Mặt chính của kệ.
+  ask patches with [patch-type = "shelf"] [
+    set pcolor [145 91 52]
+  ]
+  ;; Các đường phân tầng giúp kệ giống giá chứa hàng nhiều tầng.
+  ask patches with [
+    patch-type = "shelf" and
+    ((pycor + 10) mod 4 = 0)
+  ] [
+    set pcolor [105 63 38]
+  ]
+ 
+  ;; Làm sáng đầu trên của mỗi dãy kệ.
+  ask patches with [
+    patch-type = "shelf" and
+    pycor = 10
+  ] [
+    set pcolor [205 143 82]
+  ]
+
+  ;; Làm tối chân kệ để tạo cảm giác có chiều cao.
+  ask patches with [
+    patch-type = "shelf" and
+    pycor = -10
+  ] [
+    set pcolor [92 55 34]
+  ]
+end
+
 ;; Trả về các ô liền kề mà robot có thể di chuyển vào.
 ;; Robot không được đi vào kệ hàng hoặc ô đang bị sự cố khóa.
 to-report accessible-neighbors
