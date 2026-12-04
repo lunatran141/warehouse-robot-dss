@@ -7,6 +7,10 @@
 # Experiment results
 experiments/results/*
 !experiments/results/.gitkeep
+!experiments/results/t11-strategy-benchmark.csv
+!experiments/results/t11-dss-goal-matrix.csv
+!experiments/results/t11-kpi-summary.csv
+!experiments/results/t11-dss-matrix-summary.csv
 
 # VS Code local settings
 .vscode/

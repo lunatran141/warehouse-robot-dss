@@ -24,4 +24,102 @@
       <metric>model-status</metric>
     </metrics>
   </experiment>
+  <experiment name="t11-strategy-benchmark" repetitions="1" sequentialRunOrder="true" version="NetLogo 7.0.4" runMetricsEveryStep="false">
+    <setup>setup</setup>
+    <go>go</go>
+    <exitCondition><![CDATA[ticks >= sim-max-ticks]]></exitCondition>
+    <metrics>
+      <metric>ticks</metric>
+      <metric>model-status</metric>
+      <metric>total-orders-created</metric>
+      <metric>total-incidents-triggered</metric>
+      <metric>kpi-avg-completion-time</metric>
+      <metric>kpi-ontime-rate</metric>
+      <metric>kpi-energy-per-order</metric>
+      <metric>kpi-load-balance</metric>
+      <metric>kpi-resilience</metric>
+      <metric>kpi-completed-orders</metric>
+      <metric>kpi-pending-orders</metric>
+      <metric>kpi-late-rate</metric>
+      <metric>kpi-total-energy</metric>
+      <metric>kpi-avg-wait-time</metric>
+      <metric>kpi-total-charges</metric>
+      <metric>kpi-congestion-events</metric>
+      <metric>kpi-recovery-rate</metric>
+    </metrics>
+    <constants>
+      <enumeratedValueSet variable="scenario-preset">
+        <value value="&quot;Normal&quot;"/>
+        <value value="&quot;Peak&quot;"/>
+        <value value="&quot;Congestion&quot;"/>
+        <value value="&quot;Incidents&quot;"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="active-strategy">
+        <value value="&quot;Nearest&quot;"/>
+        <value value="&quot;Least workload&quot;"/>
+        <value value="&quot;Multi-criteria&quot;"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="management-goal">
+        <value value="&quot;Balanced&quot;"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="sim-seed">
+        <value value="1"/>
+        <value value="2"/>
+        <value value="3"/>
+        <value value="4"/>
+        <value value="5"/>
+        <value value="6"/>
+        <value value="7"/>
+        <value value="8"/>
+        <value value="9"/>
+        <value value="10"/>
+      </enumeratedValueSet>
+    </constants>
+  </experiment>
+  <experiment name="t11-dss-goal-matrix" repetitions="1" sequentialRunOrder="true" version="NetLogo 7.0.4" runMetricsEveryStep="false">
+    <setup>run-comparison</setup>
+    <go/>
+    <exitCondition>true</exitCondition>
+    <metrics>
+      <metric>model-status</metric>
+      <metric>is-comparing?</metric>
+      <metric>recommended-strategy</metric>
+      <metric>item 1 decision-summary-data</metric>
+      <metric>item 2 decision-summary-data</metric>
+      <metric>item 3 decision-summary-data</metric>
+      <metric>item 4 decision-summary-data</metric>
+      <metric>item 5 decision-summary-data</metric>
+      <metric>item 6 decision-summary-data</metric>
+      <metric>format-strategy-ranking</metric>
+      <metric>item 8 decision-summary-data</metric>
+    </metrics>
+    <constants>
+      <enumeratedValueSet variable="scenario-preset">
+        <value value="&quot;Normal&quot;"/>
+        <value value="&quot;Peak&quot;"/>
+        <value value="&quot;Congestion&quot;"/>
+        <value value="&quot;Incidents&quot;"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="management-goal">
+        <value value="&quot;Balanced&quot;"/>
+        <value value="&quot;Fast Delivery&quot;"/>
+        <value value="&quot;Minimize Late Orders&quot;"/>
+        <value value="&quot;Save Energy&quot;"/>
+        <value value="&quot;Load Balance&quot;"/>
+        <value value="&quot;Incident Resilience&quot;"/>
+      </enumeratedValueSet>
+      <enumeratedValueSet variable="sim-seed">
+        <value value="1"/>
+        <value value="2"/>
+        <value value="3"/>
+        <value value="4"/>
+        <value value="5"/>
+        <value value="6"/>
+        <value value="7"/>
+        <value value="8"/>
+        <value value="9"/>
+        <value value="10"/>
+      </enumeratedValueSet>
+    </constants>
+  </experiment>
 </experiments>
