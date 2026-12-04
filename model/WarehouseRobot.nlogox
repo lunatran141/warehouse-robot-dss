@@ -213,29 +213,6 @@ orders-own [
 </code>
   <widgets>
     <view x="378" wrappingAllowedX="false" y="20" frameRate="30.0" minPycor="-16" height="434" showTickCounter="true" patchSize="13.0" fontSize="10" wrappingAllowedY="false" width="434" tickCounterLabel="ticks" maxPycor="16" updateMode="0" maxPxcor="16" minPxcor="-16"></view>
-    <chooser x="540" y="465" height="60" variable="scenario-preset" current="1" width="250" display="scenario-preset">
-      <choice type="string" value="Normal"></choice>
-      <choice type="string" value="Peak"></choice>
-      <choice type="string" value="Congestion"></choice>
-      <choice type="string" value="Incidents"></choice>
-    </chooser>
-    <monitor x="380" precision="17" y="465" height="60" fontSize="11" width="100" display="Model status">model-status</monitor>
-    <button x="385" y="620" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="55" display="Go">go</button>
-    <button x="385" y="560" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="Setup">setup</button>
-    <chooser x="540" y="535" height="60" variable="active-strategy" current="0" width="250" display="active-strategy">
-      <choice type="string" value="Nearest"></choice>
-      <choice type="string" value="Least workload"></choice>
-      <choice type="string" value="Multi-criteria"></choice>
-    </chooser>
-    <chooser x="540" y="605" height="60" variable="management-goal" current="0" width="250" display="management-goal">
-      <choice type="string" value="Balanced"></choice>
-      <choice type="string" value="Fast Delivery"></choice>
-      <choice type="string" value="Minimize Late Orders"></choice>
-      <choice type="string" value="Save Energy"></choice>
-      <choice type="string" value="Load Balance"></choice>
-      <choice type="string" value="Incident Resilience"></choice>
-      <choice type="string" value="Custom"></choice>
-    </chooser>
     <slider x="20" step="50" y="465" max="1000" width="150" display="sim-max-ticks" height="50" min="100" direction="Horizontal" default="300.0" variable="sim-max-ticks"></slider>
     <slider x="20" step="5" y="660" max="100" width="150" display="w-ontime" height="50" min="0" direction="Horizontal" default="25.0" variable="w-ontime"></slider>
     <slider x="20" step="5" y="595" max="100" width="150" display="w-speed" height="50" min="0" direction="Horizontal" default="20.0" variable="w-speed"></slider>
@@ -250,6 +227,81 @@ orders-own [
     <slider x="195" step="5" y="75" max="100" width="150" display="w-balance" height="50" min="0" direction="Horizontal" default="15.0" variable="w-balance"></slider>
     <slider x="195" step="5" y="10" max="100" width="150" display="w-energy" height="50" min="0" direction="Horizontal" default="20.0" variable="w-energy"></slider>
     <slider x="195" step="5" y="140" max="100" width="150" display="w-resilience" height="50" min="0" direction="Horizontal" default="20.0" variable="w-resilience"></slider>
+    <monitor x="195" precision="17" y="205" height="60" fontSize="11" width="150" display="Model status">model-status</monitor>
+    <monitor x="195" precision="2" y="355" height="60" fontSize="11" width="150" display="Avg Completion Time">kpi-avg-completion-time</monitor>
+    <monitor x="195" precision="0" y="280" height="60" fontSize="11" width="150" display="Recommended Strategy">recommended-strategy</monitor>
+    <monitor x="195" precision="2" y="500" height="60" fontSize="11" width="150" display="Energy / Order">kpi-energy-per-order</monitor>
+    <monitor x="195" precision="1" y="430" height="60" fontSize="11" width="150" display="On-time Rate (%)">kpi-ontime-rate</monitor>
+    <monitor x="195" precision="3" y="575" height="60" fontSize="11" width="150" display="Load Balance">kpi-load-balance</monitor>
+    <monitor x="195" precision="3" y="645" height="60" fontSize="11" width="150" display="Resilience">kpi-resilience</monitor>
+    <chooser x="375" y="600" height="60" variable="management-goal" current="0" width="130" display="management-goal">
+      <choice type="string" value="Balanced"></choice>
+      <choice type="string" value="Fast Delivery"></choice>
+      <choice type="string" value="Minimize Late Orders"></choice>
+      <choice type="string" value="Save Energy"></choice>
+      <choice type="string" value="Load Balance"></choice>
+      <choice type="string" value="Incident Resilience"></choice>
+      <choice type="string" value="Custom"></choice>
+    </chooser>
+    <chooser x="375" y="530" height="60" variable="active-strategy" current="0" width="130" display="active-strategy">
+      <choice type="string" value="Nearest"></choice>
+      <choice type="string" value="Least workload"></choice>
+      <choice type="string" value="Multi-criteria"></choice>
+    </chooser>
+    <chooser x="375" y="460" height="60" variable="scenario-preset" current="1" width="130" display="scenario-preset">
+      <choice type="string" value="Normal"></choice>
+      <choice type="string" value="Peak"></choice>
+      <choice type="string" value="Congestion"></choice>
+      <choice type="string" value="Incidents"></choice>
+    </chooser>
+    <button x="610" y="465" height="40" disableUntilTicks="false" forever="true" kind="Observer" width="55" display="Go">go</button>
+    <button x="690" y="465" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="105" display="Run Comparison">run-comparison
+clear-output
+output-print "RECOMMENDATION"
+output-wrapped recommendation-reason 30
+output-print ""
+output-print "TRADE-OFF WARNING"
+output-wrapped trade-off-warning 30</button>
+    <monitor x="410" precision="17" y="675" height="60" fontSize="11" width="370" display="Strategy Ranking">format-strategy-ranking</monitor>
+    <output x="520" y="515" height="145" fontSize="12" width="305"></output>
+    <button x="535" y="465" height="40" disableUntilTicks="false" forever="false" kind="Observer" width="55" display="Setup">setup
+clear-output</button>
+    <plot x="325" autoPlotX="true" yMax="10.0" autoPlotY="true" yAxis="Orders" y="750" xMin="0.0" height="175" legend="false" xMax="10.0" yMin="0.0" width="230" xAxis="Ticks" display="Completed vs Pending Orders">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="Completed" color="-13345367" legend="true">
+        <setup></setup>
+        <update>plot kpi-completed-orders</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="Pending" color="-955883" legend="true">
+        <setup></setup>
+        <update>plot kpi-pending-orders</update>
+      </pen>
+    </plot>
+    <plot x="45" autoPlotX="true" yMax="100.0" autoPlotY="true" yAxis="Percent" y="750" xMin="0.0" height="175" legend="false" xMax="10.0" yMin="0.0" width="230" xAxis="Ticks" display="On-time vs Late Rate">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="On-time" color="-13840069" legend="true">
+        <setup></setup>
+        <update>plot kpi-ontime-rate</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="Late" color="-2674135" legend="true">
+        <setup></setup>
+        <update>plot kpi-late-rate</update>
+      </pen>
+    </plot>
+    <plot x="590" autoPlotX="true" yMax="1.0" autoPlotY="true" yAxis="Score" y="750" xMin="0.0" height="175" legend="false" xMax="10.0" yMin="0.0" width="230" xAxis="Ticks" display="Balance vs Resilience">
+      <setup></setup>
+      <update></update>
+      <pen interval="1.0" mode="0" display="Load Balance" color="-8630108" legend="true">
+        <setup></setup>
+        <update>plot kpi-load-balance</update>
+      </pen>
+      <pen interval="1.0" mode="0" display="Resilience" color="-11221820" legend="true">
+        <setup></setup>
+        <update>plot kpi-resilience</update>
+      </pen>
+    </plot>
   </widgets>
   <info>## WHAT IS IT?
 
