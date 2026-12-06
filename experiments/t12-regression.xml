@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<experiments>
+  <experiment name="t12-late-counter-sync" repetitions="1" sequentialRunOrder="true" version="NetLogo 7.0.4" runMetricsEveryStep="true">
+    <setup><![CDATA[set scenario-preset "Peak" set sim-seed 10 setup]]></setup>
+    <go>go</go>
+    <exitCondition><![CDATA[ticks >= 300]]></exitCondition>
+    <metrics>
+      <metric>ticks</metric>
+      <metric>total-orders-late</metric>
+      <metric>count orders with [(order-status = "completed" and completed-tick &gt; deadline-tick) or (order-status != "completed" and ticks &gt; deadline-tick)]</metric>
+    </metrics>
+  </experiment>
+
+  <experiment name="t12-strategy-kpi-sync" repetitions="1" sequentialRunOrder="true" version="NetLogo 7.0.4" runMetricsEveryStep="false">
+    <setup><![CDATA[set scenario-preset "Peak" set sim-seed 10 set management-goal "Balanced" run-comparison]]></setup>
+    <go/>
+    <exitCondition>true</exitCondition>
+    <metrics>
+      <metric>active-strategy</metric>
+      <metric>item 0 (last comparison-results)</metric>
+      <metric>collect-current-kpi-snapshot</metric>
+      <metric>last comparison-results</metric>
+    </metrics>
+    <constants>
+      <enumeratedValueSet variable="active-strategy">
+        <value value="&quot;Nearest&quot;"/>
+        <value value="&quot;Least workload&quot;"/>
+        <value value="&quot;Multi-criteria&quot;"/>
+      </enumeratedValueSet>
+    </constants>
+  </experiment>
+</experiments>
