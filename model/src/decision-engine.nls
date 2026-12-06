@@ -250,7 +250,15 @@ to run-comparison
   set trade-off-warning ""
   set decision-summary-data []
 
-  foreach ["Nearest" "Least workload" "Multi-criteria"] [strat ->
+  ;; Chạy chiến lược người dùng chọn ở lượt cuối để trạng thái mô phỏng
+  ;; và KPI sau so sánh khớp với active-strategy được khôi phục.
+  let comparison-order filter [
+    strat -> strat != original-strategy
+  ] ["Nearest" "Least workload" "Multi-criteria"]
+
+  set comparison-order lput original-strategy comparison-order
+
+  foreach comparison-order [strat ->
     run-single-strategy-to-end strat base-seed
     set comparison-results lput collect-current-kpi-snapshot comparison-results
   ]
