@@ -69,14 +69,15 @@ to go
   ;; Cập nhật trạng thái, đường đi, pin và chuyển động của robot.
   update-robots
 
-  ;; Cập nhật đơn hoàn thành, đúng hạn và trễ hạn.
-  update-orders
-
   ;; Cập nhật, bảo vệ và tổng hợp các chỉ số KPI.
   update-metrics
 
   ;; Tăng bộ đếm thời gian mô phỏng thêm một tick.
   tick
+
+  ;; Đồng bộ bộ đếm đơn trễ với tick vừa hiển thị trên Interface.
+  ;; Nếu cập nhật trước tick, total-orders-late sẽ chậm một tick.
+  update-orders
 
   ;; Kết thúc ngay khi vừa đạt giới hạn mô phỏng.
   if ticks >= sim-max-ticks [
