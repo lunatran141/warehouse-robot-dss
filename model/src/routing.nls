@@ -1,8 +1,8 @@
-;; ============================================================
+
 ;; MODULE: ROUTING (Task T06 - TV4: Nguyen Duc Tien)
 ;; Vai tro: Tim duong di, tranh ke hang, tranh o bi khoa va tranh tac nghen.
 ;; Tuân thủ hop dong ky thuat: docs/dss-contract.md
-;; ============================================================
+
 
 ;; Uoc luong tong so tick can thiet de robot r hoan thanh don hang o.
 ;; Cong thuc Manhattan dua tren khoang cach: robot -> pickup -> delivery.
