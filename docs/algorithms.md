@@ -178,6 +178,6 @@ Gọi N là số đơn hàng, W là số đơn chờ và R là số robot:
 - TV5: cung cấp select-robot-multi-criteria và metrics.
 
 T05 chuẩn bị lời gọi `select-robot-multi-criteria ord`.
-Khi TV5 chưa có thuật toán thật, reporter tạm chỉ phục vụ biên dịch và báo lỗi rõ ràng nếu được gọi.
+Procedure `select-robot-multi-criteria` đã được tích hợp với các chỉ số khoảng cách, pin, tải công việc, độ ưu tiên và tắc nghẽn để lựa chọn robot phù hợp cho đơn hàng.
 
 Chi tiết kiểm thử riêng nằm trong `docs/T05_test_case.md`.

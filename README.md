@@ -125,7 +125,7 @@ Môi trường kho bao gồm:
 
 Hệ thống triển khai và so sánh ba chiến lược phân phối đơn hàng chính thức.
 
-### 6.1. Nearest — Robot gần nhất
+### 6.1. Nearest - Robot gần nhất
 
 Phân công đơn hàng cho robot có khoảng cách đến điểm lấy hàng ngắn nhất.
 
@@ -140,7 +140,7 @@ Hạn chế:
 - Có thể dồn nhiều robot vào cùng một khu vực.
 - Không bảo đảm cân bằng tải.
 
-### 6.2. Least workload — Robot có tải thấp nhất
+### 6.2. Least workload - Robot có tải thấp nhất
 
 Phân công đơn hàng cho robot có khối lượng công việc hiện tại thấp nhất.
 
@@ -154,7 +154,7 @@ Hạn chế:
 - Robot được chọn có thể không phải robot gần nhất.
 - Cần theo dõi trạng thái công việc của toàn bộ đội robot.
 
-### 6.3. Multi-criteria — Chiến lược đa tiêu chí
+### 6.3. Multi-criteria - Chiến lược đa tiêu chí
 
 Chấm điểm các robot dựa trên nhiều tiêu chí:
 
@@ -192,37 +192,33 @@ Hạn chế:
 
 Mức pin và mức độ tắc nghẽn là tiêu chí đầu vào của chiến lược `Multi-criteria`, không được triển khai thành hai chiến lược phân phối độc lập.
 
-## 7. Các kịch bản thử nghiệm dự kiến
+## 7. Các kịch bản thử nghiệm
 
-Hệ thống dự kiến cung cấp các kịch bản:
+Hệ thống cung cấp bốn kịch bản thử nghiệm:
 
-### Kịch bản vận hành bình thường
+### Normal - Vận hành bình thường
 
-- Số lượng robot và đơn hàng ở mức trung bình.
-- Không có sự cố nghiêm trọng.
+- Kho hoạt động trong điều kiện ổn định.
+- Sử dụng 8 robot, tần suất đơn hàng thấp và không phát sinh sự cố.
 - Dùng để đánh giá hiệu quả cơ bản của các chiến lược.
 
-### Kịch bản giờ cao điểm
+### Peak - Giờ cao điểm
 
 - Đơn hàng phát sinh với tần suất cao.
-- Nhiều robot hoạt động đồng thời.
-- Dùng để kiểm tra thông lượng và mức độ tắc nghẽn.
+- Tỷ lệ đơn ưu tiên và mức độ tắc nghẽn tăng.
+- Dùng để đánh giá khả năng xử lý khi nhu cầu vận hành tăng cao.
 
-### Kịch bản thiếu năng lượng
+### Congestion - Tắc nghẽn
 
-- Nhiều robot bắt đầu với mức pin thấp.
-- Dùng để kiểm tra khả năng phân công nhiệm vụ và quản lý pin.
+- Sử dụng 12 robot cùng hoạt động trong kho.
+- Mức độ tắc nghẽn được thiết lập cao.
+- Dùng để đánh giá thông lượng, thời gian chờ và khả năng tránh tắc nghẽn.
 
-### Kịch bản có sự cố
+### Incidents - Sự cố
 
-- Một số lối đi hoặc khu vực bị chặn.
-- Robot phải thay đổi tuyến đường.
-- Dùng để đánh giá khả năng thích nghi của chiến lược.
-
-### Kịch bản có đơn hàng ưu tiên
-
-- Một số đơn hàng cần được hoàn thành sớm.
-- Dùng để đánh giá khả năng đáp ứng mục tiêu dịch vụ.
+- Robot bắt đầu với mức pin thấp hơn các kịch bản khác.
+- Xác suất phát sinh sự cố và tỷ lệ đơn ưu tiên cao.
+- Dùng để đánh giá khả năng tái phân công, quản lý pin và thích nghi khi vận hành bị gián đoạn.
 
 ## 8. Các chỉ số đánh giá
 
