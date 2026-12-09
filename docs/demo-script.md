@@ -1,14 +1,34 @@
-# T14 – Kịch bản demo Warehouse Robot DSS
+# Kịch bản demo Warehouse Robot DSS
 
-- **Phụ trách:** TV3 – Nguyễn Khánh Vân.
-- **Thời lượng:** Tối đa 15 phút, gồm hỏi đáp.
-- **Bản tham chiếu:** Commit `55aa930`, gồm nội dung đã merge của T12–T13. Trước buổi demo, nhóm xác nhận lại phiên bản trình chiếu.
+- **Phụ trách:** Nguyễn Khánh Vân.
+- **Thời lượng:** Tối đa 15 phút, gồm 13 phút trình bày/demo và 2 phút hỏi đáp.
+- **Bản tham chiếu:** Commit `e79b03e`.
+- **Commit thực tế mở khi demo:** `[điền kết quả git rev-parse --short HEAD trước buổi trình bày]`.
 - **Môi trường:** NetLogo 7.0.4, mô hình `model/WarehouseRobot.nlogox`.
-- **Video dự phòng:** `[điền link hoặc vị trí file MP4 sau khi quay]`.
+- **Slide trình chiếu:** `[điền link hoặc tên file PowerPoint/Canva/PDF]`.
+- **Video dự phòng:** `[điền link hoặc vị trí file MP4]`.
 
-**Mục tiêu:** Trình bày luồng từ chọn tham số kho, quan sát robot xử lý đơn, so sánh ba chiến lược, đọc khuyến nghị và đánh đổi, đến quyết định cuối cùng của người quản lý.
+## Mục tiêu
 
-**Chuẩn bị:** Mở sẵn slide, NetLogo, trang GitHub Actions và video dự phòng. TV3 theo dõi thời gian. TV1 thao tác màn 1, TV4 thao tác màn 2 và TV5 thao tác màn 3.
+Trình bày luồng từ chọn tham số, quan sát robot xử lý đơn, tạo sự cố, so sánh chiến lược, đổi mục tiêu quản lý và đọc khuyến nghị. Người quản lý cân nhắc lý do và đánh đổi để quyết định cuối cùng.
+
+## Phân bổ thời gian
+
+| Thời gian | Nội dung | Phụ trách |
+|---|---|---|
+| 00:00–01:00 | Bài toán và câu hỏi quyết định | TV1 |
+| 01:00–02:00 | Mô hình kho, robot và pin | TV2 |
+| 02:00–03:00 | Đơn hàng và ba chiến lược | TV3 |
+| 03:00–04:00 | KPI, trọng số và xếp hạng | TV5 |
+| 04:00–05:30 | Màn 1 – Kho bình thường | TV1, TV2, TV3 |
+| 05:30–07:00 | Màn 2 – Tạo sự cố chủ động | TV4 |
+| 07:00–10:30 | Màn 3 – So sánh và đổi mục tiêu quản lý | TV5 |
+| 10:30–11:30 | Thiết kế thực nghiệm và kết quả tổng hợp | TV1 |
+| 11:30–12:00 | Nhận xét và giới hạn mô hình | TV4 |
+| 12:00–13:00 | Quyết định của người quản lý và câu kết | TV3 |
+| 13:00–15:00 | Hỏi đáp | Cả nhóm |
+
+**Điều phối:** TV3 theo dõi thời gian. Nếu phần chạy trực tiếp vượt mốc chờ đã định, chuyển sang video hoặc ảnh kết quả chuẩn bị trước.
 
 ---
 
@@ -16,493 +36,534 @@
 
 ## Slide 1 — Bài toán và câu hỏi ra quyết định
 
-**Phụ trách:** TV1 · **Thời lượng:** 00:00–01:30.
-
-### Bối cảnh
+**Phụ trách:** TV1 · **Thời lượng:** 00:00–01:00.
 
 - Nhiều robot cùng nhận đơn, lấy hàng, giao hàng và sạc pin.
-- Đơn tăng, tắc nghẽn và sự cố có thể làm thay đổi hiệu quả điều phối.
-- Người quản lý cần cân nhắc tốc độ, đúng hạn, năng lượng, cân bằng tải và khả năng phục hồi.
+- Lượng đơn, mức pin, tắc nghẽn và sự cố ảnh hưởng đến hiệu quả điều phối.
 
-### Câu hỏi quyết định
+> **Câu hỏi:** Với điều kiện kho và mục tiêu hiện tại, nên chọn chiến lược nào và chấp nhận đánh đổi gì?
 
-> Với điều kiện kho và mục tiêu hiện tại, nên dùng **Nearest**, **Least workload** hay **Multi-criteria**, và phải chấp nhận đánh đổi gì?
+**Tham số → Mô phỏng → Đo chỉ số → Xếp hạng → Giải thích → Người quản lý quyết định.**
 
-**Chọn tham số → Mô phỏng → Đo KPI → Xếp hạng → Giải thích → Người quản lý quyết định.**
+![Ảnh minh họa giao diện kho ở kịch bản Peak](evidence/T12/End-to-End/33a-peak-interface-upper.webp)
 
-![Toàn cảnh kho trên giao diện NetLogo](evidence/T12/End-to-End/33a-peak-interface-upper.webp)
-
-*Nguồn ảnh: Minh chứng T12, file `docs/evidence/T12/End-to-End/33a-peak-interface-upper.webp`. Khi làm slide, có thể cắt phần bản đồ kho ở giữa ảnh.*
+*Nguồn ảnh: Minh chứng kiểm thử của nhóm, kịch bản Peak. File `docs/evidence/T12/End-to-End/33a-peak-interface-upper.webp`. Ảnh dùng để giới thiệu bố cục kho.*
 
 ---
 
 ## Slide 2 — Mô hình kho, robot và pin
 
-**Phụ trách:** TV2 · **Thời lượng:** 01:30–03:00.
+**Phụ trách:** TV2 · **Thời lượng:** 01:00–02:00.
 
-### Không gian kho 33 × 33
+- **Kho 33 × 33:** Lối đi, kệ, khu lấy hàng, khu giao hàng, trạm sạc và vùng chờ.
+- **Robot:** Nhận nhiệm vụ, di chuyển, giao hàng, chờ, sạc hoặc hỏng.
+- Mỗi bước di chuyển thành công tiêu hao **1 đơn vị pin**.
+- Robot rảnh có pin **dưới 20%** đi sạc.
+- Ngay sau khi giao xong, robot có pin **≤20%** được đưa đi sạc.
+- Tại trạm, robot sạc đến **ít nhất 95%** rồi trở lại rảnh.
 
-Sáu loại ô gồm lối đi, kệ hàng, khu lấy hàng, khu giao hàng, trạm sạc và vùng chờ.
-
-### Robot và cơ chế năng lượng
-
-- Bảy trạng thái gồm `idle`, `assigned`, `to-pickup`, `carrying`, `waiting`, `charging`, `broken`.
-- Mỗi bước di chuyển thành công tiêu hao 1 đơn vị pin.
-- Robot rảnh kiểm tra pin dưới 20% để đi sạc.
-- Ngay sau khi giao xong, robot có pin ≤20% được đưa đi sạc.
-- Tại trạm, robot sạc theo `charge-rate` và trở lại rảnh khi pin đạt ít nhất 95%.
-
-![Robot, nhãn pin và các khu vực trong kho](evidence/T12/End-to-End/33a-peak-interface-upper.webp)
-
-*Nguồn ảnh: `docs/evidence/T12/End-to-End/33a-peak-interface-upper.webp`. Cắt cận bản đồ và chỉ vào robot, khu lấy hàng, khu giao hàng, trạm sạc.*
+*Minh họa bằng phần bản đồ của ảnh Slide 1, chỉ vào một robot và trạm sạc.*
 
 *Nguồn code: `model/src/environment.nls`, `model/src/robot.nls`, `model/src/battery.nls`.*
 
 ---
 
-## Slide 3 — Đơn hàng và ba phương án điều phối
+## Slide 3 — Đơn hàng và ba chiến lược điều phối
 
-**Phụ trách:** TV3 · **Thời lượng:** 03:00–04:30.
+**Phụ trách:** TV3 · **Thời lượng:** 02:00–03:00.
 
-### Vòng đời đơn hàng
+**Đơn hàng:** Chờ → Được phân công → Đã lấy → Hoàn thành.
 
-**Chờ → Được phân công → Đã lấy hàng → Hoàn thành.**
-
-Nếu robot gặp sự cố và nhả đơn, đơn có thể quay về hàng chờ.
-
-- Đơn `high` có hạn **45 tick**.
-- Đơn `normal` có hạn **90 tick**.
-- Hàng đợi ưu tiên `high`, sau đó thời điểm tạo và mã `who`.
-
-### Ba chiến lược
+**Hạn giao:** Đơn ưu tiên **45 tick**, đơn thường **90 tick** kể từ lúc tạo.
 
 | Chiến lược | Cách chọn robot đủ điều kiện |
 |---|---|
-| **Nearest** | Khoảng cách đến điểm lấy hàng nhỏ nhất |
-| **Least workload** | Số đơn đã hoàn thành ít nhất, sau đó xét khoảng cách |
-| **Multi-criteria** | Chấm điểm khoảng cách, pin, tải công việc, độ gấp của đơn và tắc nghẽn |
+| **Nearest – Gần nhất** | Gần điểm lấy hàng nhất |
+| **Least workload – Ít tải nhất** | Đã hoàn thành ít đơn nhất, sau đó xét khoảng cách |
+| **Multi-criteria – Đa tiêu chí** | Xét khoảng cách, pin, tải, độ gấp và tắc nghẽn |
 
-**T09:** Chuyển dữ liệu xếp hạng thành hai lý do định lượng và cảnh báo đánh đổi.
+**Phần giải thích:** Chuyển kết quả xếp hạng thành lý do định lượng và cảnh báo đánh đổi.
 
-*Nguồn: `model/src/orders.nls`, `model/src/basic-strategies.nls`, `model/src/decision-engine.nls`, `docs/T09_test_case.md`.*
+*Nguồn: `model/src/orders.nls`, `model/src/basic-strategies.nls`, `model/src/decision-engine.nls`.*
 
 ---
 
-## Slide 4 — KPI, trọng số và xếp hạng DSS
+## Slide 4 — Các chỉ số đánh giá và cách xếp hạng
 
-**Phụ trách:** TV5 · **Thời lượng:** 04:30–06:00.
+**Phụ trách:** TV5 · **Thời lượng:** 03:00–04:00.
 
-| KPI | Ý nghĩa | Chiều tốt |
-|---|---|---|
-| **Speed** | Thời gian hoàn thành trung bình của các đơn đã hoàn thành | Thấp ↓ |
-| **On-time** | Tỷ lệ hoàn thành đúng hạn trên tập đơn đã hoàn thành hoặc đã quá hạn | Cao ↑ |
-| **Energy** | Năng lượng tiêu thụ trên mỗi đơn hoàn thành | Thấp ↓ |
-| **Balance** | Mức cân bằng số đơn hoàn thành giữa các robot | Cao ↑ |
-| **Resilience** | Tổng hợp tỷ lệ hoàn thành và mức duy trì hoạt động | Cao ↑ |
+| Chỉ số đánh giá | Chiều tốt |
+|---|---|
+| Thời gian hoàn thành | Thấp ↓ |
+| Tỷ lệ đúng hạn | Cao ↑ |
+| Năng lượng mỗi đơn | Thấp ↓ |
+| Cân bằng tải | Cao ↑ |
+| Khả năng phục hồi | Cao ↑ |
 
-**Đo KPI → Chuẩn hóa Min-Max về [0,1] → Áp trọng số → Tính điểm → Xếp hạng.**
+**Đo chỉ số → Chuẩn hóa → Áp trọng số theo mục tiêu → Tính điểm → Xếp hạng.**
 
-Người quản lý chọn `management-goal`, hoặc dùng `Custom` để điều chỉnh trọng số.
+**Tỷ lệ đúng hạn:** Đếm đơn hoàn thành đúng hạn trên tập đơn đã hoàn thành hoặc đã quá hạn.
+
+**Thử thay đổi mục tiêu:** Giữ kịch bản cao điểm và seed 10, đổi **Cân bằng → Tiết kiệm năng lượng**, chạy lại và quan sát khuyến nghị.
 
 *Nguồn: `model/src/metrics.nls`, `model/src/decision-engine.nls`.*
 
 ---
 
-## Slide 5 — Demo màn 1: Kho bình thường
+## Slide 5 — Demo màn 1: Kho vận hành bình thường
 
-**Phụ trách:** TV1, TV2, TV3 · **Thời lượng:** 06:00–08:00.
+**Phụ trách:** TV1, TV2, TV3 · **Thời lượng:** 04:00–05:30.
 
-### Cấu hình
+**Normal · Nearest · Balanced · seed 10**
 
-**Normal · Nearest · Balanced · seed 10 · 300 tick.**
+**Setup → Go**
 
-**Thao tác:** Chọn tham số → **Setup → Go**.
-
-### Quan sát
+Quan sát:
 
 1. Robot nhận nhiệm vụ, đi lấy và giao hàng.
-2. Nhãn pin thay đổi khi robot di chuyển.
+2. Nhãn pin thay đổi khi di chuyển.
 3. Biểu đồ **Completed vs Pending Orders** cập nhật.
 
-### Tham số Normal
+**Cấu hình bình thường:** 8 robot, pin ban đầu 100%, xác suất sinh đơn mỗi tick 0,20 và xác suất sự cố 0.
 
-| Số robot | Xác suất sinh đơn mỗi tick | Tỷ lệ đơn ưu tiên | Pin ban đầu | Mức tắc nghẽn | Xác suất sự cố |
-|---:|---:|---:|---:|---:|---:|
-| 8 | 0,20 | 0,15 | 100% | 0,1 | 0 |
+*Nguồn: `model/src/scenarios.nls`. Chuyển sang NetLogo để minh họa trực tiếp.*
 
-*Nguồn cấu hình: `model/src/scenarios.nls`.*
-
-**Màn này chuyển sang NetLogo để chạy trực tiếp.**
-
-<!-- Bổ sung ảnh lượt Normal sau khi tập nếu cần. Chụp lúc thấy robot làm việc và biểu đồ có dữ liệu. Không dùng ảnh Incidents để minh họa kết quả Normal. -->
+<!-- Sau khi tập, có thể chèn ảnh Normal do nhóm tự chụp. Ghi rõ kịch bản, seed và phiên bản dùng để chụp. -->
 
 ---
 
-## Slide 6 — Demo màn 2: Sự cố trong kho
+## Slide 6 — Demo màn 2: Robot gặp sự cố
 
-**Phụ trách:** TV4 · **Thời lượng:** 08:00–10:00.
+**Phụ trách:** TV4 · **Thời lượng:** 05:30–07:00.
 
-### Cấu hình
+**Kịch bản nền:** Incidents / Nearest / Balanced / seed 10.
 
-**Incidents · Nearest · Balanced · seed 10.**
+### Thiết lập minh họa
 
-Pin ban đầu **60%**, xác suất sự cố **0,035**.
+- Tạm đặt xác suất sự cố tự phát bằng 0 sau khi khởi tạo.
+- Chạy 10 tick.
+- Chủ động làm hỏng một robot đang giữ đơn trong 30 tick.
 
-**Thao tác:** **Setup → Go**.
+**Quan sát:** Robot chuyển đỏ → Nhả đơn về hàng chờ → Tiếp tục mô phỏng để phân công lại.
 
-### Hiện tượng cần chỉ
+![Giao diện kịch bản có sự cố trong minh chứng kiểm thử](evidence/T12/Retest/02-e2e-retest-interface-upper.png)
 
-- Lối đi bị chặn, robot kiểm tra các ô có thể đi tiếp.
-- Hoặc robot hỏng khi giữ đơn, đơn được trả về hàng chờ để phân công lại.
+*Nguồn ảnh: `docs/evidence/T12/Retest/02-e2e-retest-interface-upper.png`, minh họa kịch bản Incidents. Lượt demo sử dụng sự cố được kích hoạt chủ động.*
 
-![Giao diện kịch bản Incidents tại tick 300](evidence/T12/Retest/02-e2e-retest-interface-upper.png)
-
-*Nguồn ảnh: Kiểm thử lại T12, file `docs/evidence/T12/Retest/02-e2e-retest-interface-upper.png`. Ảnh minh họa giao diện Incidents. Khi demo, chỉ sự cố cụ thể đang xuất hiện trong lượt chạy hoặc video.*
-
-*Nguồn code: `model/src/incidents.nls`, `model/src/routing.nls`, `model/src/congestion.nls`.*
+*Nguồn code: `model/src/incidents.nls`, procedure `break-robot`.*
 
 ---
 
-## Slide 7 — Demo màn 3: So sánh và giải thích khuyến nghị
+## Slide 7 — Demo màn 3: So sánh và thay đổi mục tiêu quản lý
 
-**Phụ trách:** TV5 · **Thời lượng:** 10:00–12:30.
+**Phụ trách:** TV5 · **Thời lượng:** 07:00–10:30.
 
-### Cấu hình
+### A. Mục tiêu cân bằng
 
-**Peak · Balanced · Nearest · seed 10.**
+**Peak / Balanced / seed 10**
 
-**Thao tác:** **Setup → Run Comparison**.
+**Setup → Run Comparison**
 
-### Kết quả tham chiếu của một lượt T12
+| Nội dung | Multi-criteria | Nearest |
+|---|---:|---:|
+| Điểm tổng hợp | **0,787** | 0,742 |
+| Thời gian hoàn thành (tick/đơn) | **111,63** | 116,00 |
+| Năng lượng mỗi đơn (đơn vị pin) | **111,06** | 114,31 |
+| Tỷ lệ đúng hạn | 3,31% | **3,91%** |
 
-| Chiến lược | Điểm | Speed ↓ | On-time ↑ | Energy ↓ |
-|---|---:|---:|---:|---:|
-| **Multi-criteria** | **0,787** | **111,63** | 3,31% | **111,06** |
-| **Nearest** | 0,742 | 116,00 | **3,91%** | 114,31 |
-| **Least workload** | 0,021 | 115,53 | 1,59% | 122,20 |
-
-*Speed tính bằng tick/đơn, Energy tính bằng đơn vị pin/đơn.*
-
-- **Lý do 1:** Multi-criteria nhanh hơn Nearest khoảng **4,37 tick/đơn** theo phần giải thích được xuất.
+- **Lý do 1:** Nhanh hơn khoảng **4,37 tick/đơn** theo phần giải thích được xuất.
 - **Lý do 2:** Tiết kiệm **3,25 đơn vị pin/đơn**.
-- **Đánh đổi:** Tỷ lệ đúng hạn thấp hơn khoảng **0,6 điểm phần trăm**.
+- **Đánh đổi:** Đúng hạn thấp hơn khoảng **0,6 điểm phần trăm**.
 - **Cảnh báo sát điểm:** Chênh lệch **0,045 < 0,05**.
 
-![Xếp hạng các chiến lược ở Peak, Balanced, seed 10](evidence/T12/End-to-End/34-e2e-peak-balanced-ranking.png)
+![Bảng xếp hạng ở kịch bản cao điểm với mục tiêu cân bằng](evidence/T12/End-to-End/34-e2e-peak-balanced-ranking.png)
 
-*Nguồn ảnh: `docs/evidence/T12/End-to-End/34-e2e-peak-balanced-ranking.png`. Cắt riêng vùng Strategy Ranking khi đưa vào slide.*
+*Nguồn ảnh: `docs/evidence/T12/End-to-End/34-e2e-peak-balanced-ranking.png`. Cắt vùng Strategy Ranking khi làm slide.*
 
-*Nguồn số liệu: `docs/evidence/T12/Retest/01-e2e-retest-results.txt`, đoạn `SCENARIO` là `Peak`, các dòng `RAW KPI`, `RANKING`, `REASON` và `TRADE-OFF`. Số liệu được làm tròn để trình bày.*
+*Nguồn số liệu: `docs/evidence/T12/Retest/01-e2e-retest-results.txt`, đoạn Peak.*
+
+### B. Đổi sang mục tiêu tiết kiệm năng lượng
+
+Giữ **Peak / seed 10**, đổi **Balanced → Save Energy**, bấm **Run Comparison**.
+
+| Mục tiêu | Hạng 1 | Điểm hạng 1 | Hạng 2 |
+|---|---|---:|---|
+| Cân bằng | Multi-criteria | 0,787 | Nearest |
+| Tiết kiệm năng lượng | Nearest | 0,900 | Multi-criteria |
+
+**Trong lượt mới:**
+
+- Nearest tiết kiệm khoảng **4,95 đơn vị pin/đơn** so với Multi-criteria theo phần giải thích được xuất.
+- Đánh đổi là thời gian hoàn thành cao hơn **3,6 tick/đơn**.
+
+*Nguồn thứ hạng: `experiments/results/t11-dss-goal-matrix.csv`, dòng Peak / Save Energy / seed 10. Phần giải thích đã được đối chiếu bằng lượt chạy lại NetLogo 7.0.4.*
+
+**Lưu ý:** Đổi mục tiêu cập nhật cả trọng số xếp hạng và trọng số điều phối Multi-criteria. Các chỉ số sau khi chạy lại có thể thay đổi.
+
+<!-- Bổ sung ảnh hoặc video Save Energy từ lượt tập. Đọc số của lượt mới, tránh dùng lại KPI Multi-criteria của Balanced. -->
 
 ---
 
-## Slide 8 — GitHub, Docker và thực nghiệm T11
+## Slide 8 — Thiết kế thực nghiệm và kết quả tổng hợp
 
-**Phụ trách:** TV1 · **Thời lượng:** 12:30–13:30.
+**Phụ trách:** TV1 · **Thời lượng:** 10:30–11:30.
 
-### Tái lập
+### Quy mô thực nghiệm
 
-- **GitHub:** Lưu phiên bản, kết quả và minh chứng kiểm thử.
-- **Docker:** Chạy NetLogo headless.
-- **GitHub Actions:** Chạy smoke test và bộ kiểm thử T09.
+- **120 lượt đo chỉ số:** 4 kịch bản × 3 chiến lược × 10 seed.
+- **240 lượt so sánh:** 4 kịch bản × 6 mục tiêu quản lý × 10 seed.
+- Báo cáo dùng **trung bình ± độ lệch chuẩn** để đánh giá kết quả qua nhiều lượt chạy.
 
-### Quy mô T11
+### Kịch bản cao điểm qua 10 seed
 
-- **120 lượt benchmark:** 4 kịch bản × 3 chiến lược × 10 seed.
-- **240 lượt so sánh DSS:** 4 kịch bản × 6 mục tiêu × 10 seed.
-- Dùng **trung bình ± độ lệch chuẩn** để đánh giá qua nhiều lượt.
-
-### Peak qua 10 seed
-
-| Chiến lược | Speed ↓ (tick/đơn) | On-time ↑ (%) | Energy ↓ (pin/đơn) |
+| Chiến lược | Thời gian ↓ (tick/đơn) | Đúng hạn ↑ (%) | Năng lượng ↓ (pin/đơn) |
 |---|---:|---:|---:|
-| **Nearest** | **109,98 ± 3,54** | 4,13 ± 0,62 | **114,12 ± 3,86** |
-| **Least workload** | 111,27 ± 4,56 | 3,55 ± 1,05 | 119,53 ± 5,93 |
-| **Multi-criteria** | 112,32 ± 3,32 | **4,49 ± 0,99** | 114,56 ± 1,58 |
+| Nearest | **109,98 ± 3,54** | 4,13 ± 0,62 | **114,12 ± 3,86** |
+| Least workload | 111,27 ± 4,56 | 3,55 ± 1,05 | 119,53 ± 5,93 |
+| Multi-criteria | 112,32 ± 3,32 | **4,49 ± 0,99** | 114,56 ± 1,58 |
 
-*Nguồn bảng: `docs/experiments.md`, mục 3.2 – Peak, và `experiments/results/t11-kpi-summary.csv`.*
+**Nhận xét:** Nearest có thời gian hoàn thành và năng lượng mỗi đơn trung bình thấp nhất. Multi-criteria có tỷ lệ đúng hạn trung bình cao nhất.
 
-*Các chiến lược dùng cùng cấu hình và tập seed. Do dùng chung PRNG trong mô phỏng, cùng seed có thể tạo ra số lượng đơn khác giữa chiến lược.*
+*Nguồn: `docs/experiments.md`, mục 3.2; `experiments/results/t11-kpi-summary.csv`.*
 
-<!-- Khi trình bày, mở sẵn trang GitHub Actions của bản chốt. Bảng đầy đủ của cả bốn kịch bản nằm trong docs/experiments.md để tra cứu khi hỏi đáp. -->
+*Bảng tổng hợp 10 seed. Kết quả màn demo thuộc riêng seed 10. Các chiến lược dùng cùng cấu hình và tập seed, nhưng số đơn có thể khác do diễn biến sử dụng chuỗi ngẫu nhiên.*
 
 ---
 
-## Slide 9 — Khuyến nghị qua nhiều lượt và giới hạn
+## Slide 9 — Nhận xét và giới hạn mô hình
 
-**Phụ trách:** TV4 · **Thời lượng:** 13:30–14:00.
+**Phụ trách:** TV4 · **Thời lượng:** 11:30–12:00.
 
-### Phân bố đứng hạng 1 trong 240 lượt
+### Số lượt đứng hạng 1 trong 240 lượt so sánh
 
-- **Nearest:** 93/240 lượt — **38,8%**.
-- **Multi-criteria:** 75/240 lượt — **31,3%**.
-- **Least workload:** 72/240 lượt — **30,0%**.
-- **19/240 lượt** có chênh lệch điểm dưới 0,05.
+- **Nearest:** 93 lượt — 38,8%.
+- **Multi-criteria:** 75 lượt — 31,3%.
+- **Least workload:** 72 lượt — 30,0%.
 
-### Ví dụ theo kịch bản và mục tiêu
+> **Lựa chọn phụ thuộc vào tình trạng kho và mục tiêu quản lý.**
 
-| Kịch bản / Mục tiêu | Chiến lược đứng đầu nhiều nhất | Số lượt trên 10 seed |
-|---|---|---:|
-| Normal / Balanced | Least workload | 6 |
-| Peak / Balanced | Nearest | 6 |
-| Peak / Save Energy | Nearest | 5 |
-| Congestion / Balanced | Multi-criteria | 4 |
-| Incidents / Minimize Late Orders | Least workload | 5 |
-
-**Giới hạn:** Tìm đường cục bộ, lưới 33 × 33, chân trời 300 tick và dữ liệu phát sinh ngẫu nhiên.
+**Phạm vi thử nghiệm:** Lưới 33 × 33, tìm đường cục bộ, 300 tick và tập seed đã thử.
 
 *Nguồn: `experiments/results/t11-dss-matrix-summary.csv`, `docs/experiments.md`, `model/src/routing.nls`.*
 
-<!-- Chỉ nói một nhận xét chính trong 30 giây. Giữ bảng để người xem tham khảo. Số lượt dẫn đầu trong bảng phản ánh phạm vi 10 seed đã thử. -->
+<!-- Dựng một biểu đồ cột ngang từ ba số 93, 75 và 72. Giữ một kết luận chính trên slide. -->
 
 ---
 
 ## Slide 10 — Người quản lý quyết định và hỏi đáp
 
-**Phụ trách:** Cả nhóm · **Thời lượng:** 14:00–15:00.
-
-### Phân công trả lời
-
-- **TV1:** Giao diện, cấu hình kho, core, GitHub và Docker.
-- **TV2:** Robot, pin và kiểm thử tích hợp.
-- **TV3:** Đơn hàng, hai chiến lược cơ sở và giải thích T09.
-- **TV4:** Tìm đường, tắc nghẽn, sự cố và giới hạn.
-- **TV5:** KPI, trọng số, xếp hạng và thực nghiệm T11.
+**Phụ trách:** TV3 và cả nhóm · **Thời lượng:** 12:00–15:00.
 
 ### Quyết định minh họa
 
-Ở lượt **Peak / Balanced / seed 10**, người quản lý ưu tiên đúng hạn có thể chọn **Nearest**, chấp nhận thời gian hoàn thành và năng lượng cao hơn.
+Với **Peak / Save Energy / seed 10**, người quản lý chọn **Nearest** vì:
 
-> **DSS đưa ra khuyến nghị tham khảo. Người quản lý đưa ra quyết định cuối cùng.**
+- Điểm tổng hợp cao nhất theo mục tiêu tiết kiệm năng lượng.
+- Năng lượng mỗi đơn thấp hơn Multi-criteria trong lượt mới.
+- Chấp nhận thời gian hoàn thành cao hơn **3,6 tick/đơn**.
 
-*Nguồn quyết định minh họa: `docs/evidence/T12/Retest/01-e2e-retest-results.txt`, kết quả Peak.*
+> **Hệ thống đưa ra khuyến nghị tham khảo. Người quản lý đưa ra quyết định cuối cùng.**
+
+### 13:00–15:00 — Hỏi đáp
+
+- **TV1:** Vòng lặp mô phỏng, giao diện và cấu hình kho.
+- **TV2:** Robot, pin và kiểm thử.
+- **TV3:** Đơn hàng, hai chiến lược cơ sở và giải thích khuyến nghị.
+- **TV4:** Tìm đường, tắc nghẽn và sự cố.
+- **TV5:** Chỉ số đánh giá, trọng số, xếp hạng và thực nghiệm.
+
+*Nguồn quyết định minh họa: Lượt Peak / Save Energy / seed 10. Kết luận áp dụng cho chính cấu hình này.*
 
 ---
 
 # Phần 2. SCRIPT
 
-## I. Bài toán và câu hỏi ra quyết định | 00:00–01:30 | TV1
+## I. Bài toán và câu hỏi ra quyết định | 00:00–01:00 | TV1
 
 **Màn hình:** Slide 1.
 
-> “Trong một kho có nhiều robot, mỗi đơn hàng cần được giao cho robot phù hợp. Khi lượng đơn tăng hoặc kho gặp sự cố, người quản lý còn phải cân nhắc pin, tải công việc và khả năng duy trì vận hành.
+> “Trong kho, nhiều robot cùng nhận đơn và di chuyển. Lượng đơn tăng, pin thấp hoặc sự cố có thể làm thay đổi hiệu quả điều phối.
 >
-> Câu hỏi của nhóm là: với điều kiện kho và mục tiêu hiện tại, nên dùng Nearest, Least workload hay Multi-criteria, và phải chấp nhận đánh đổi gì?
+> Câu hỏi của nhóm là: với điều kiện kho và mục tiêu hiện tại, nên chọn chiến lược gần nhất, ít tải nhất hay đa tiêu chí, và chấp nhận đánh đổi gì?
 >
-> Nhóm xây mô hình NetLogo để chạy thử các phương án, đo KPI và tạo khuyến nghị có giải thích. Trong code, `scenarios.nls` áp dụng tham số kịch bản, còn `core.nls` thiết lập và điều phối từng bước mô phỏng.”
-
-**Chuyển lời:** “Mời TV2 giới thiệu môi trường kho, robot và cơ chế pin.”
+> Hệ thống mô phỏng các phương án, đo kết quả rồi tạo khuyến nghị có giải thích. Mời bạn tiếp theo giới thiệu mô hình kho và robot.”
 
 ---
 
-## II. Tác tử, trạng thái và mô hình kho | 01:30–03:00 | TV2
+## II. Mô hình kho, robot và pin | 01:00–02:00 | TV2
 
-**Màn hình:** Slide 2. Chỉ vào bản đồ, robot và trạm sạc.
+**Màn hình:** Slide 2, chỉ robot và trạm sạc.
 
-> “Kho được mô hình hóa bằng lưới 33 × 33 ô, gồm lối đi, kệ, khu lấy hàng, khu giao hàng, trạm sạc và vùng chờ. Hai loại tác tử chính là robot và đơn hàng.
+> “Kho được chia thành lưới 33 × 33 ô, gồm lối đi, kệ, khu lấy hàng, khu giao hàng và trạm sạc. Robot và đơn hàng là hai loại tác tử.
 >
-> `robot.nls` xử lý bảy trạng thái của robot, từ rảnh, nhận đơn, lấy hàng, giao hàng đến chờ, sạc hoặc hỏng. `battery.nls` quản lý mức pin.
+> Robot có thể nhận việc, lấy hàng, giao hàng, chờ, sạc hoặc hỏng. Mỗi bước di chuyển thành công tiêu hao một đơn vị pin.
 >
-> Mỗi bước di chuyển thành công tiêu hao một đơn vị pin. Robot rảnh có pin dưới 20% sẽ đi sạc. Ngay sau khi giao xong, code cũng đưa robot có pin từ 20% trở xuống đi sạc. Tại trạm, robot sạc theo `charge-rate` cho tới khi đạt ít nhất 95%.”
-
-**Chuyển lời:** “Mời TV3 trình bày đơn hàng và cách chọn robot thực hiện.”
+> Khi rảnh, robot có pin dưới 20% sẽ đi sạc. Ngay sau khi giao xong, robot có pin từ 20% trở xuống cũng được đưa đi sạc. Tại trạm, robot sạc đến ít nhất 95%. Mời bạn tiếp theo trình bày đơn hàng và cách phân công.”
 
 ---
 
-## III. Đơn hàng và ba phương án điều phối | 03:00–04:30 | TV3
+## III. Đơn hàng và ba chiến lược | 02:00–03:00 | TV3
 
 **Màn hình:** Slide 3.
 
-> “Trong `orders.nls`, đơn đi từ hàng chờ đến được phân công, đã lấy hàng và hoàn thành. Nếu robot gặp sự cố và nhả đơn, đơn quay về hàng chờ.
+> “Mỗi đơn đi từ hàng chờ đến được phân công, đã lấy hàng và hoàn thành. Đơn ưu tiên có hạn 45 bước thời gian, đơn thường có hạn 90 bước kể từ lúc tạo.
 >
-> Đơn ưu tiên có hạn 45 tick, đơn thường có hạn 90 tick kể từ lúc tạo. Hàng đợi xếp đơn ưu tiên trước, sau đó theo thời điểm tạo và mã `who`.
+> Nearest chọn robot đủ điều kiện gần điểm lấy hàng nhất. Least workload ưu tiên robot đã hoàn thành ít đơn nhất. Multi-criteria xét khoảng cách cùng pin, tải công việc, độ gấp và tắc nghẽn.
 >
-> Nearest chọn robot đủ điều kiện gần điểm lấy hàng nhất. Least workload ưu tiên robot đã hoàn thành ít đơn nhất, rồi xét khoảng cách. Multi-criteria xét thêm pin, tải, độ gấp của đơn và tắc nghẽn bên cạnh khoảng cách.
->
-> Phần T09 của em đọc `decision-summary-data` để sinh lý do định lượng và cảnh báo đánh đổi từ kết quả xếp hạng.”
-
-**Chuyển lời:** “Mời TV5 giải thích cách đo KPI và chấm điểm các phương án.”
+> Phần giải thích khuyến nghị chuyển kết quả xếp hạng thành lý do định lượng và cảnh báo đánh đổi. Tiếp theo là cách hệ thống đo và chấm điểm các phương án.”
 
 ---
 
-## IV. KPI, trọng số và xếp hạng | 04:30–06:00 | TV5
+## IV. Chỉ số đánh giá, trọng số và xếp hạng | 03:00–04:00 | TV5
 
 **Màn hình:** Slide 4.
 
-> “`metrics.nls` tính năm KPI gồm thời gian hoàn thành, tỷ lệ đúng hạn, năng lượng mỗi đơn, cân bằng tải và khả năng phục hồi.
+> “Nhóm dùng năm chỉ số gồm thời gian hoàn thành, tỷ lệ đúng hạn, năng lượng mỗi đơn, cân bằng tải và khả năng phục hồi.
 >
-> Tỷ lệ đúng hạn dùng tập đơn đã hoàn thành hoặc đã quá hạn làm mẫu số, để tính cả đơn đang tồn quá hạn. Thời gian và năng lượng càng thấp càng tốt, ba chỉ số còn lại càng cao càng tốt.
+> Hệ thống chuẩn hóa các chỉ số, áp trọng số theo mục tiêu quản lý rồi xếp hạng. Tỷ lệ đúng hạn tính cả các đơn còn tồn đã quá hạn trong mẫu số.
 >
-> `decision-engine.nls` chuẩn hóa KPI bằng Min-Max, áp trọng số theo mục tiêu quản lý rồi tính điểm xếp hạng. Vì vậy, thay đổi ưu tiên quản lý có thể làm kết quả đề xuất thay đổi.”
-
-**Chuyển lời:** “Bây giờ nhóm chạy mô hình bình thường để quan sát dữ liệu được tạo trên giao diện.”
+> Ở màn cuối, nhóm sẽ đổi mục tiêu từ cân bằng sang tiết kiệm năng lượng để quan sát khuyến nghị thay đổi.”
 
 ---
 
-## V. Màn 1 – Kho bình thường | 06:00–08:00 | TV1, TV2, TV3
+## V. Màn 1 – Kho bình thường | 04:00–05:30 | TV1, TV2, TV3
 
 **Màn hình:** Slide 5 → NetLogo.
 
-### 06:00–06:25 — TV1 thiết lập
+### 04:00–04:20 — TV1 thiết lập
 
-**Thao tác:** Chọn `Normal`, `Balanced`, `Nearest`, `sim-seed = 10`. Bấm **Setup**.
+**Thao tác:** Chọn Normal, Balanced, Nearest, seed 10 rồi bấm **Setup**.
 
-> “Em chọn Normal, Balanced, Nearest và seed 10. Khi bấm Setup, mô hình khởi tạo bản đồ và tám robot tại tick 0.”
+> “Em chọn điều kiện kho bình thường, mục tiêu cân bằng và chiến lược gần nhất. Khi bấm Setup, mô hình tạo bản đồ cùng tám robot tại thời điểm bắt đầu.”
 
-### 06:25–07:15 — TV1 bấm Go, TV2 chỉ robot
+### 04:20–05:05 — TV1 bấm Go, TV2 chỉ robot
 
-**Thao tác:** Bấm **Go**, theo dõi một robot đã chọn khi tập.
+**Thao tác:** Bấm **Go**, chỉ vào robot đã chọn khi tập.
 
-> “Robot này đang thực hiện nhiệm vụ. Sau khi nhận đơn, robot đi đến khu lấy hàng rồi mang hàng đến khu giao. `robot.nls` xử lý chuyển trạng thái. Nhãn phần trăm cho thấy mức pin thay đổi trong quá trình di chuyển.”
+> “Robot này nhận nhiệm vụ, di chuyển đến khu lấy hàng rồi giao hàng. Màu và trạng thái thay đổi theo công việc đang làm. Nhãn phần trăm cho thấy mức pin trong quá trình di chuyển.”
 
-### 07:15–08:00 — TV3 chỉ biểu đồ
+### 05:05–05:30 — TV3 chỉ biểu đồ
 
-**Thao tác:** Chỉ **Completed vs Pending Orders**. Nếu Go vẫn chạy, dừng trước khi đổi kịch bản.
+**Thao tác:** Chỉ **Completed vs Pending Orders**.
 
-> “Nearest chọn robot đủ điều kiện gần điểm lấy hàng nhất. Khi robot giao xong, số đơn hoàn thành tăng trên biểu đồ. Dữ liệu này tiếp tục được dùng để tính KPI. Mời TV4 chuyển sang tình huống có sự cố.”
+> “Chiến lược gần nhất ưu tiên robot đủ điều kiện gần điểm lấy hàng nhất. Khi giao xong, số đơn hoàn thành tăng trên biểu đồ và được dùng để tính các chỉ số. Tiếp theo, nhóm tạo một sự cố để minh họa phản ứng của hệ thống.”
 
----
+**Chuyển màn:** Tắt Go nếu còn chạy.
 
-## VI. Màn 2 – Sự cố trong kho | 08:00–10:00 | TV4
-
-**Màn hình:** Slide 6 → NetLogo.
-
-### 08:00–08:30 — Đổi kịch bản
-
-**Thao tác:** Chọn `Incidents`, giữ `Nearest`, `Balanced`, seed 10. Bấm **Setup → Go**.
-
-> “Em chuyển sang Incidents với pin ban đầu 60% và xác suất sự cố 0,035. Em giữ nguyên Nearest để quan sát tác động của điều kiện bất lợi.”
-
-### 08:30–09:25 — Giải thích hiện tượng thực tế
-
-**Chọn một lời thoại theo hiện tượng đang thấy.**
-
-- **Lối đi bị chặn:** “Ô này đang bị khóa. `routing.nls` chọn bước tiếp theo từ các ô lân cận hợp lệ, có xét khoảng cách, tắc nghẽn và mật độ robot. Robot có thể đổi hướng nếu còn ô phù hợp. Khi không có ô đi tiếp, nó phải chờ.”
-- **Robot hỏng khi giữ đơn:** “Robot màu đỏ đang ở trạng thái `broken`. Khi robot nhả đơn qua `release-order`, đơn trở về hàng chờ để robot khác đủ điều kiện nhận lại.”
-
-**Dự phòng:** Nếu đến 09:00 chưa thấy hiện tượng đã tập, mở đoạn Incidents trong video và tiếp tục giải thích.
-
-### 09:25–10:00 — Nối sang phần so sánh
-
-**Thao tác:** Dừng Go nếu còn chạy.
-
-> “`incidents.nls` tạo sự cố, `congestion.nls` đo mức tắc nghẽn và `routing.nls` chọn bước đi. Để đánh giá các chiến lược bằng KPI, màn tiếp theo chuyển sang cấu hình Peak và chạy cả ba phương án.”
+**Dự phòng:** Nếu tới 04:50 hình chưa đủ rõ, chuyển đoạn Normal trong video, chỉ robot và biểu đồ đã chọn khi tập.
 
 ---
 
-## VII. Màn 3 – So sánh và giải thích khuyến nghị | 10:00–12:30 | TV5
+## VI. Màn 2 – Tạo sự cố chủ động | 05:30–07:00 | TV4
+
+**Màn hình:** Slide 6 → NetLogo và Command Center ở chế độ Observer.
+
+### 05:30–05:55 — Chuẩn bị trạng thái có đơn
+
+**Thao tác:** Đảm bảo Go đã tắt. Dán một dòng vào Command Center:
+
+```netlogo
+set scenario-preset "Incidents" set management-goal "Balanced" set active-strategy "Nearest" set sim-seed 10 setup set incident-prob 0 repeat 10 [ go ]
+```
+
+> “Em dùng kịch bản có sự cố, tạm tắt sự cố tự phát và chạy mười bước. Sau đó em chủ động làm hỏng một robot đang giữ đơn để thấy rõ việc thu hồi đơn.”
+
+### 05:55–06:20 — Làm hỏng robot đang giữ đơn
+
+Dán một dòng:
+
+```netlogo
+let candidates robots with [current-order != nobody and robot-state != "broken"] ifelse any? candidates [ let victim min-one-of candidates [who] let ord [current-order] of victim break-robot victim 30 show (list "ROBOT" [who] of victim "STATE" [robot-state] of victim "ORDER" [who] of ord "ORDER-STATUS" [order-status] of ord "ASSIGNED-ROBOT" [assigned-robot] of ord) ] [ show "Khong co robot dang giu don - mo video du phong" ]
+```
+
+**Thao tác:** Chỉ vào robot đỏ và kết quả Command Center.
+
+> “Robot này chuyển sang trạng thái hỏng trong 30 bước. Đơn đang giữ được trả về hàng chờ và tách khỏi robot, để hệ thống có thể phân công cho robot khác.”
+
+### 06:20–06:45 — Tiếp tục xử lý
+
+Bấm Go ở tốc độ phù hợp để quan sát, hoặc chạy:
+
+```netlogo
+repeat 5 [ go ] show total-orders-reassigned show count orders with [was-reassigned? and order-status != "waiting"]
+```
+
+> “Khi tiếp tục mô phỏng, đơn được đưa vào vòng phân công lại. Việc đơn có được nhận ngay hay chưa phụ thuộc vào robot đang sẵn sàng.”
+
+### 06:45–07:00 — Chuyển màn
+
+> “Tình huống vừa rồi giúp quan sát cách hệ thống xử lý khi một robot không thể tiếp tục nhiệm vụ. Màn tiếp theo sẽ khởi tạo lại kho cao điểm để so sánh ba chiến lược.”
+
+**Dự phòng:** Nếu đến 06:05 chưa chọn được robot đang giữ đơn hoặc thao tác lỗi, mở đoạn sự cố chủ động đã quay.
+
+**Ghi chú cho người thao tác:** `trigger-manual-incident` tạo ngay một sự cố nhưng vẫn chọn ngẫu nhiên loại sự cố và robot. Kịch bản này dùng `break-robot` để minh họa robot đang giữ đơn.
+
+---
+
+## VII. Màn 3 – So sánh và đổi mục tiêu quản lý | 07:00–10:30 | TV5
 
 **Màn hình:** Slide 7 → NetLogo.
 
-### 10:00–10:35 — Thiết lập và chạy
+### 07:00–07:45 — Chạy mục tiêu cân bằng
 
-**Thao tác:** Chọn `Peak`, `Balanced`, `Nearest`, seed 10. Bấm **Setup → Run Comparison**.
+**Thao tác:** Chọn Peak, Balanced, Nearest, seed 10. Bấm **Setup → Run Comparison**.
 
-> “Em chọn Peak, Balanced và seed 10. Run Comparison chạy ba chiến lược theo cùng cấu hình và seed, thu KPI rồi chuẩn hóa, tính điểm và xếp hạng.”
+> “Em chuyển sang kho cao điểm và chọn mục tiêu cân bằng. Khi bấm Run Comparison, hệ thống chạy ba chiến lược, đo các chỉ số rồi tính điểm và xếp hạng.”
 
-### 10:35–11:10 — Đọc thứ hạng
+**Mốc chuyển dự phòng:** Nếu tới 07:45 chưa có kết quả, mở đoạn Balanced đã quay.
 
-**Thao tác:** Khi hiện Done, chỉ **Strategy Ranking** và **Recommended Strategy**.
+### 07:45–08:40 — Giải thích kết quả
 
-> “Multi-criteria đứng đầu với 0,787 điểm, Nearest đạt 0,742 và Least workload đạt 0,021. `active-strategy` là Nearest, tương ứng với lượt mô phỏng đang giữ trên bản đồ. Recommended Strategy là Multi-criteria, kết quả xếp hạng theo Balanced.”
+**Thao tác:** Chỉ Strategy Ranking, Recommendation và Trade-off Warning.
 
-**Dự phòng:** Nếu đến 10:55 chưa hiện kết quả, mở đoạn Peak trong video tại khung đã hiện Done.
-
-### 11:10–12:05 — Hai lý do và đánh đổi
-
-**Thao tác:** Chỉ Recommendation và Trade-off Warning.
-
-> “Multi-criteria hoàn thành trung bình khoảng 111,63 tick mỗi đơn, nhanh hơn mức 116 tick của Nearest khoảng 4,37 tick theo phần giải thích được xuất. Năng lượng mỗi đơn là 111,06, tiết kiệm khoảng 3,25 đơn vị pin so với Nearest.
+> “Chiến lược đa tiêu chí đứng đầu với 0,787 điểm, còn chiến lược gần nhất đạt 0,742 điểm.
 >
-> Đánh đổi là tỷ lệ đúng hạn khoảng 3,31%, thấp hơn 3,91% của Nearest khoảng 0,6 điểm phần trăm. Chênh lệch điểm chỉ 0,045, dưới ngưỡng 0,05, nên hệ thống cảnh báo sát điểm.”
+> Theo phần giải thích được xuất, đa tiêu chí nhanh hơn khoảng 4,37 bước thời gian mỗi đơn và tiết kiệm 3,25 đơn vị pin mỗi đơn.
+>
+> Đánh đổi là tỷ lệ đúng hạn thấp hơn khoảng 0,6 điểm phần trăm. Chênh lệch điểm chỉ 0,045 nên hệ thống cảnh báo hai phương án sát điểm.
+>
+> Nếu mục tiêu của ca chuyển sang tiết kiệm năng lượng thì đề xuất sẽ thế nào?”
 
-### 12:05–12:30 — Chuyển sang T11
+### 08:40–09:25 — Đổi sang tiết kiệm năng lượng
 
-> “Trong lượt này, Multi-criteria có điểm cao nhất theo Balanced. Người quản lý ưu tiên đúng hạn có thể cân nhắc Nearest. Tiếp theo, TV1 trình bày cách tái lập và kết quả qua nhiều lượt thử.”
+**Thao tác:** Giữ Peak và seed 10, đổi `management-goal` thành **Save Energy**, bấm **Run Comparison**.
+
+> “Em đổi mục tiêu sang tiết kiệm năng lượng và chạy lại. Mục tiêu mới làm thay đổi trọng số chấm điểm và trọng số điều phối của chiến lược đa tiêu chí, nên kết quả vận hành cũng có thể thay đổi.”
+
+**Mốc chuyển dự phòng:** Nếu tới 09:25 chưa có kết quả, mở đoạn Save Energy đã quay.
+
+### 09:25–10:15 — Đọc khuyến nghị mới
+
+> “Khuyến nghị đã đổi sang chiến lược gần nhất với 0,900 điểm. Đa tiêu chí đạt khoảng 0,286 điểm.
+>
+> Trong lượt mới, chiến lược gần nhất dùng ít hơn đa tiêu chí khoảng 4,95 đơn vị pin mỗi đơn theo phần giải thích được xuất. Đánh đổi là thời gian hoàn thành cao hơn 3,6 bước mỗi đơn.
+>
+> Người quản lý có thể thay đổi mục tiêu, xem phương án phù hợp và cân nhắc những bất lợi đi kèm.”
+
+### 10:15–10:30 — Chuyển sang kết quả thực nghiệm
+
+> “Hai lượt vừa rồi minh họa việc đổi mục tiêu ở một cấu hình cụ thể. Tiếp theo, nhóm trình bày kết quả qua nhiều lượt chạy để xem xu hướng và mức dao động của các chiến lược.”
+
+**Ghi chú:** Nếu đã chuyển sang video dự phòng, tiếp tục phần so sánh theo video để giữ mốc thời gian.
 
 ---
 
-## VIII. GitHub, Docker và thực nghiệm T11 | 12:30–13:30 | TV1
+## VIII. Thiết kế thực nghiệm và kết quả tổng hợp | 10:30–11:30 | TV1
 
-**Màn hình:** Slide 8, mở sẵn GitHub Actions khi cần chỉ minh chứng.
+**Màn hình:** Slide 8.
 
-> “GitHub lưu phiên bản và minh chứng. Docker chạy NetLogo headless, còn GitHub Actions chạy smoke test và bộ kiểm thử T09.
+> “Màn vừa rồi là một lượt minh họa. Để đánh giá qua nhiều lượt, nhóm thực hiện 120 lượt đo trên bốn kịch bản, ba chiến lược và mười hạt giống ngẫu nhiên. Nhóm còn chạy 240 lượt so sánh theo sáu mục tiêu quản lý.
 >
-> T11 gồm 120 lượt benchmark qua bốn kịch bản, ba chiến lược và mười seed. Nhóm còn chạy 240 lượt so sánh DSS theo sáu mục tiêu quản lý. Bảng trên dùng trung bình và độ lệch chuẩn để đánh giá qua nhiều lượt.
+> Bảng này tổng hợp kết quả kho cao điểm bằng trung bình và độ lệch chuẩn. Chiến lược gần nhất có thời gian hoàn thành trung bình thấp nhất, khoảng 109,98 bước, và dùng khoảng 114,12 đơn vị pin mỗi đơn. Đa tiêu chí có tỷ lệ đúng hạn trung bình cao nhất, khoảng 4,49%.
 >
-> Các chiến lược dùng cùng cấu hình và tập seed. Tuy nhiên, chuỗi ngẫu nhiên có thể khác theo diễn biến mô phỏng, nên cùng seed có thể sinh số đơn khác nhau.”
+> Vì vậy, lựa chọn cần gắn với mục tiêu người quản lý đang ưu tiên.”
 
-**Chuyển lời:** “Mời TV4 nêu một nhận xét chính và giới hạn.”
+**Thao tác:** Chỉ vào các ô được in đậm. Giải thích ngắn rằng dấu ± biểu diễn độ lệch chuẩn, thể hiện mức dao động giữa các lượt chạy.
+
+**Chuyển lời:** “Mời bạn tiếp theo nêu nhận xét tổng hợp và giới hạn mô hình.”
 
 ---
 
-## IX. Kết luận, giới hạn và hỏi đáp | 13:30–15:00 | Cả nhóm
+## IX. Kết luận và hỏi đáp | 11:30–15:00 | Cả nhóm
 
-### 13:30–14:00 — TV4 nhận xét
+### 11:30–12:00 — TV4 nêu giới hạn
 
 **Màn hình:** Slide 9.
 
-> “Ở Peak qua mười seed, Nearest có thời gian hoàn thành trung bình thấp nhất, còn Multi-criteria có tỷ lệ đúng hạn cao nhất. Lựa chọn phụ thuộc vào mục tiêu. Kết quả hiện áp dụng cho mô hình tìm đường cục bộ, lưới 33 × 33 và thời lượng 300 tick.”
+> “Qua 240 lượt so sánh, chiến lược dẫn đầu phụ thuộc vào điều kiện kho và mục tiêu quản lý. Kết quả hiện áp dụng trong phạm vi lưới 33 × 33, tìm đường cục bộ, thời lượng 300 bước và tập hạt giống ngẫu nhiên đã thử. Khi áp dụng vào kho khác, cần đối chiếu điều kiện vận hành thực tế.”
 
-### 14:00–14:30 — Hỏi đáp
+### 12:00–13:00 — TV3 quyết định và kết thúc trình bày
 
 **Màn hình:** Slide 10.
 
-- TV1 trả lời về core, giao diện, cấu hình và Docker.
-- TV2 trả lời về robot, pin và kiểm thử.
-- TV3 trả lời về đơn hàng, chiến lược cơ sở và T09.
-- TV4 trả lời về routing, tắc nghẽn và sự cố.
-- TV5 trả lời về KPI, xếp hạng và T11.
-
-### 14:30–15:00 — TV3 quyết định và đọc câu kết
-
-> “Ở lượt demo vừa rồi, nếu ca này ưu tiên đúng hạn, tôi có thể chọn Nearest và chấp nhận tốn thêm thời gian, năng lượng.
+> “Sau khi đổi mục tiêu sang tiết kiệm năng lượng trong ca cao điểm vừa chạy, tôi chọn chiến lược gần nhất. So với đa tiêu chí trong chính lượt này, tôi chấp nhận thời gian hoàn thành cao hơn 3,6 bước mỗi đơn.
 >
-> Với điều kiện và mục tiêu hiện tại, hệ thống đưa ra khuyến nghị tham khảo là Multi-criteria vì đạt kết quả tốt ở thời gian hoàn thành và năng lượng trên mỗi đơn. Đánh đổi chính là tỷ lệ đúng hạn thấp hơn Nearest. Người quản lý sẽ cân nhắc các thông tin này để đưa ra quyết định cuối cùng.”
+> Với điều kiện và mục tiêu hiện tại, hệ thống đưa ra khuyến nghị tham khảo là chiến lược gần nhất vì đạt kết quả tốt ở năng lượng mỗi đơn và tỷ lệ đúng hạn so với đa tiêu chí trong lượt này. Đánh đổi chính là thời gian hoàn thành dài hơn. Người quản lý sẽ cân nhắc các thông tin này để đưa ra quyết định cuối cùng.
+>
+> Nhóm xin nhận câu hỏi.”
+
+### 13:00–15:00 — Hỏi đáp
+
+- **TV1:** Vòng lặp mô phỏng, giao diện và cấu hình kho.
+- **TV2:** Robot, pin và kiểm thử.
+- **TV3:** Đơn hàng, hai chiến lược cơ sở và giải thích khuyến nghị.
+- **TV4:** Tìm đường, tắc nghẽn, sự cố và giới hạn.
+- **TV5:** Chỉ số đánh giá, trọng số, xếp hạng và thực nghiệm.
+
+**Điều phối:** Người đúng chuyên môn trả lời trước. TV3 theo dõi mốc 15:00. Dùng bảng thực nghiệm đầy đủ làm tài liệu tra cứu khi cần.
 
 ---
 
-## X. Video dự phòng và kiểm tra trước buổi demo
+## X. Slide, video dự phòng và kiểm tra trước buổi demo
 
-### 1. Nội dung video
+### 1. Slide trình chiếu
 
-Quay đủ ba màn trên bản nhóm chốt:
+- Dựng bộ slide thực tế từ Phần 1.
+- Slide 9 giữ một biểu đồ phân bố và một kết luận.
+- Để bảng thực nghiệm đầy đủ trong phụ lục.
+- Xuất thêm PDF dự phòng.
+- Link PowerPoint/Canva: `[điền]`.
+- File PDF: `[điền]`.
 
-- **Normal:** Thiết lập, robot xử lý đơn, biểu đồ cập nhật.
-- **Incidents:** Một sự cố cụ thể và diễn biến xử lý.
-- **Peak:** Run Comparison, Done, bảng xếp hạng, Recommendation và Trade-off Warning.
+### 2. Video dự phòng
 
-### 2. Mốc phát
+Quay đủ:
 
-- Màn Normal: `[mm:ss]`.
-- Màn Incidents: `[mm:ss]`.
-- Màn Peak bắt đầu so sánh: `[mm:ss]`.
-- Màn Peak đã hiện Done: `[mm:ss]`.
-- File hoặc link video: `[điền sau khi quay]`.
+1. Kho bình thường xử lý đơn và cập nhật biểu đồ.
+2. Sự cố chủ động, đơn được nhả về hàng chờ.
+3. Kho cao điểm với mục tiêu cân bằng và phần giải thích.
+4. Đổi sang mục tiêu tiết kiệm năng lượng, xem thứ hạng và đánh đổi mới.
 
-### 3. Chạy thử
+Video dùng đúng cấu hình, seed và phiên bản đã ghi trong tài liệu. Giữ rõ vùng tham số, kết quả và lời giải thích.
 
-- Tập trọn một lượt có bấm giờ, tổng thời gian tối đa 15 phút.
-- Chốt robot sẽ chỉ ở màn 1 và hiện tượng sự cố ở màn 2.
-- Đối chiếu số của lượt Peak trên bản chốt với Slide 7.
-- Mỗi người giải thích được file mình phụ trách, đầu vào và kết quả tạo ra.
-- Thử phát video trên máy trình chiếu.
-- Dành mốc 14:30 cho quyết định của người quản lý và câu kết.
+### 3. Mốc phát
 
-### 4. Tài liệu bàn giao
+- Kho bình thường: `[mm:ss]`.
+- Sự cố chủ động: `[mm:ss]`.
+- Kho cao điểm / Cân bằng đã hiện Done: `[mm:ss]`.
+- Đổi sang Tiết kiệm năng lượng: `[mm:ss]`.
+- Tiết kiệm năng lượng đã hiện Done: `[mm:ss]`.
+- Link hoặc vị trí MP4: `[điền]`.
 
-- `docs/demo-script.md`.
-- Video MP4 đủ ba màn.
-- Mã commit dùng để demo.
-- Link hoặc vị trí video cùng các mốc phát.
+### 4. Checklist trước buổi trình bày
 
-### 5. Nguồn số liệu và minh chứng
+- Xác nhận mã commit thực tế bằng `git rev-parse --short HEAD`.
+- Ghi riêng mã commit dùng chạy mô hình và phiên bản tài liệu nếu khác nhau.
+- Tắt thông báo Windows và các ứng dụng có thể bật thông báo.
+- Chỉnh zoom, cỡ chữ và bố trí NetLogo để nhìn rõ trên máy chiếu.
+- Mở sẵn Command Center ở chế độ Observer.
+- Chuẩn bị sẵn các lệnh màn sự cố.
+- Thử độ phân giải, chế độ trình chiếu và âm thanh nếu video có lời.
+- Lưu slide, PDF và MP4 trên máy, kiểm tra mở được khi không có mạng.
+- Tránh lưu các giá trị slider đã thay đổi khi demo vào model.
+- Chạy thử trọn luồng có bấm giờ, dành đủ hai phút hỏi đáp.
+- Mỗi thành viên giải thích được phần mình phụ trách bằng ngôn ngữ dễ hiểu.
+
+### 5. Kiểm tra khớp số liệu trước khi chốt
+
+- Peak / Balanced / seed 10: Multi-criteria khoảng 0,787 điểm, Nearest khoảng 0,742.
+- Peak / Save Energy / seed 10: Nearest khoảng 0,900 điểm, Multi-criteria khoảng 0,286.
+- Lượt Save Energy phải đọc các chỉ số mới.
+- Nếu kết quả khác trên bản nhóm chốt, cập nhật slide và video theo kết quả đã kiểm chứng.
+- Ghi rõ số liệu nào thuộc một lượt minh họa, số liệu nào là trung bình qua nhiều lượt.
+- Quyết định minh họa phải gắn với điều kiện kho và mục tiêu đang xét.
+
+### 6. Nguồn số liệu và ảnh
 
 - `docs/experiments.md`.
 - `experiments/results/t11-kpi-summary.csv`.
 - `experiments/results/t11-dss-matrix-summary.csv`.
+- `experiments/results/t11-dss-goal-matrix.csv`.
 - `docs/evidence/T12/Retest/01-e2e-retest-results.txt`.
-- `docs/T12_test_report.md`.
 - Ảnh trong `docs/evidence/T12/`.
 
-Các bảng T11 phản ánh phạm vi thực nghiệm đã ghi nhận. Slide 7 phản ánh một lượt Peak / Balanced / seed 10. Trước khi trình bày, nhóm đối chiếu lại bản chốt và điền thông tin video.
+### 7. Điều kiện bàn giao
+
+- Có kịch bản đã review.
+- Có slide trình chiếu và bản PDF.
+- Có video dự phòng cùng các mốc phát.
+- Đã tập đủ ba màn và thao tác đổi mục tiêu quản lý.
+- Đã ghi nhận lượt tập tối đa 15 phút, gồm hai phút hỏi đáp.
+- Đã điền đúng phiên bản dùng để demo.
+
+**Trạng thái:** Tài liệu đã cập nhật. Việc hoàn tất được xác nhận sau khi có slide, video và kết quả chạy thử có bấm giờ.
